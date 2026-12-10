@@ -165,3 +165,74 @@ func ImportPengajar(w http.ResponseWriter, r *http.Request) {
 		"message": "Berhasil mengimpor " + strconv.Itoa(count) + " pengajar",
 	})
 }
+
+// DownloadTemplatePengajar: GET /api/pengajar/template — unduh template
+// impor data pengajar aktif (.xlsx).
+//
+// PENTING: ImportPengajar membaca posisional dari sheet "Sheet1", jadi nama
+// sheet dan URUTAN kolom di sini tidak boleh diubah tanpa mengubah importer.
+func DownloadTemplatePengajar(w http.ResponseWriter, r *http.Request) {
+	f := excelize.NewFile()
+	defer f.Close()
+	sheet := "Sheet1"
+
+	headers := []string{
+		"Nama Lengkap",        // wajib (kolom 0)
+		"Nama (Arab)",         // kolom 1
+		"Jenis Pengajar",      // kolom 2 (mustahiq / munawwib)
+		"Nomor HP",            // kolom 3
+		"Alamat",              // kolom 4
+		"Tempat Tanggal Lahir", // kolom 5
+		"Nama Wali",           // kolom 6
+		"Tahun Mengajar",      // kolom 7
+	}
+
+	headerStyle, _ := f.NewStyle(&excelize.Style{
+		Font:      &excelize.Font{Bold: true, Color: "FFFFFF"},
+		Fill:      excelize.Fill{Type: "pattern", Pattern: 1, Color: []string{"0E7C86"}},
+		Alignment: &excelize.Alignment{Horizontal: "center", Vertical: "center"},
+	})
+	for i, h := range headers {
+		cell, _ := excelize.CoordinatesToCellName(i+1, 1)
+		f.SetCellValue(sheet, cell, h)
+		f.SetCellStyle(sheet, cell, cell, headerStyle)
+		col, _ := excelize.ColumnNumberToName(i + 1)
+		f.SetColWidth(sheet, col, col, 22)
+	}
+
+	example := []interface{}{
+		"Ahmad Fauzi", "", "mustahiq", "081234567890",
+		"Mojoroto, Kediri, Jawa Timur", "Kediri, 12 Mei 1985",
+		"H. Sulaiman", "2010",
+	}
+	for i, v := range example {
+		cell, _ := excelize.CoordinatesToCellName(i+1, 2)
+		f.SetCellValue(sheet, cell, v)
+	}
+
+	const petunjuk = "Petunjuk"
+	f.NewSheet(petunjuk)
+	guide := []string{
+		"Petunjuk Pengisian Data Pengajar",
+		"",
+		"1. Jangan mengubah baris header (baris pertama) dan jangan mengubah nama sheet.",
+		"2. Hapus baris contoh sebelum mengunggah.",
+		"3. Kolom wajib: Nama Lengkap.",
+		"4. Jenis Pengajar: isi 'mustahiq' atau 'munawwib' (boleh kosong).",
+		"5. Nama (Arab): opsional, tulisan Arab.",
+		"6. TTL format bebas (Kota, Tanggal).",
+		"7. Tahun Mengajar = tahun mulai mengajar (mis. 2010).",
+		"8. Impor bersifat menambah data baru (tidak menimpa data yang sudah ada).",
+	}
+	for i, row := range guide {
+		cell, _ := excelize.CoordinatesToCellName(1, i+1)
+		f.SetCellValue(petunjuk, cell, row)
+	}
+	f.SetColWidth(petunjuk, "A", "A", 80)
+
+	w.Header().Set("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+	w.Header().Set("Content-Disposition", `attachment; filename="template_import_pengajar.xlsx"`)
+	if err := f.Write(w); err != nil {
+		http.Error(w, internalError("Gagal membuat template", err), http.StatusInternalServerError)
+	}
+}

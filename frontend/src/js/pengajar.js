@@ -133,6 +133,8 @@ async function checkAuth() {
       btnTambah.classList.remove('hidden');
       const btnExport = document.getElementById('btn-export');
       const btnImport = document.getElementById('btn-import-trigger');
+      const btnTemplate = document.getElementById('btn-template');
+      if (btnTemplate) { btnTemplate.classList.remove('hidden'); btnTemplate.classList.add('flex'); }
       if (btnExport) { 
         btnExport.classList.remove('hidden'); btnExport.classList.add('flex'); 
         btnExport.addEventListener('click', () => { window.location.href = '/api/pengajar/export'; });

@@ -48,6 +48,8 @@ func registerPengajarRoutes(r chi.Router) {
 			r.Put("/{id}", handlers.UpdatePengajar)
 			r.Delete("/{id}", handlers.DeletePengajar)
 			r.Post("/import", handlers.ImportPengajar)
+			// Template unduh format kolom impor (posisional, sheet Sheet1).
+			r.Get("/template", handlers.DownloadTemplatePengajar)
 			// Pindah pengajar aktif → arsip purna (bulk: body ids[], single: param id).
 			// Status purna auto-copy; user login pengajar dimatikan + sesi diputus.
 			r.Post("/pindah-purna", handlers.PindahPengajarPurna)
