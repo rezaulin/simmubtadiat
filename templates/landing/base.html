@@ -31,10 +31,12 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.62;-webkit-font-smoothing:antialiased}
+/* Anti-geser di HP: tidak ada elemen yang boleh melebarkan viewport. */
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
 .arabesque{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 3 33 15 45 10 40 22 52 28 40 34 45 46 33 41 28 53 23 41 11 46 16 34 4 28 16 22 11 10 23 15Z' fill='none' stroke='%23E4C766' stroke-opacity='.18' stroke-width='1'/%3E%3C/svg%3E");
   background-size:56px 56px;
@@ -43,20 +45,21 @@ img{max-width:100%;display:block}
 .site{position:sticky;top:0;z-index:40;background:rgba(245,247,245,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 /* Bar header lebih lebar dari kolom konten (1180 vs 1000) supaya logo, menu,
    dan tombol Login punya ruang napas — tidak berdesakan di kolom sempit. */
-.site .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px;max-width:1180px;margin:0 auto;padding:10px 24px}
-.brand{display:flex;align-items:center;gap:11px;flex:none}
+.site .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:74px;max-width:1180px;margin:0 auto;padding:10px 24px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 1 auto;min-width:0}
 /* Logo resmi ditaruh di chip putih supaya emblem berwarna tetap kontras di header krem. */
 .brand-logo{width:54px;height:54px;flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 1px 3px rgba(15,23,42,.08);overflow:hidden}
-.brand-logo img{height:48px;width:auto}
+.brand-logo img{height:48px;width:auto;max-width:100%;object-fit:contain}
 .brand img{height:48px;width:auto;border-radius:9px}
 .brand .mark{width:47px;height:47px;border-radius:13px;background:linear-gradient(150deg,var(--emerald),var(--emerald-soft));color:#CFF3F5;display:grid;place-items:center;font-family:var(--serif);font-size:1.05rem;font-weight:600;flex:none}
-.brand-text{display:flex;flex-direction:column;flex:none}
-.brand strong{font-family:var(--serif);font-weight:600;font-size:1.02rem;line-height:1.18;letter-spacing:-.01em;white-space:nowrap}
-.brand small{font-family:var(--sans);font-size:.675rem;letter-spacing:.1em;text-transform:uppercase;color:#5B6B70;line-height:1.3;margin-top:2px;white-space:nowrap}
+.brand-text{display:flex;flex-direction:column;flex:0 1 auto;min-width:0}
+.brand strong{font-family:var(--serif);font-weight:600;font-size:.95rem;line-height:1.18;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.brand small{font-family:var(--sans);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:#5B6B70;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* Menu horizontal di tengah header (desktop). Disembunyikan di layar sempit —
-   kartu portal di beranda tetap jadi navigasi utama untuk HP. */
-.nav{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0;margin:0 18px;flex-wrap:nowrap}
-.nav a{font-size:.8rem;font-weight:500;color:#40575C;padding:8px 13px;border-radius:999px;white-space:nowrap;transition:background .15s ease,color .15s ease}
+   kartu portal di beranda tetap jadi navigasi utama untuk HP.
+   overflow:hidden = jaring pengaman supaya menu TIDAK PERNAH menimpa tombol Login. */
+.nav{display:flex;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0;margin:0 12px;flex-wrap:nowrap;overflow:hidden}
+.nav a{font-size:.75rem;font-weight:500;color:#40575C;padding:7px 8px;border-radius:999px;white-space:nowrap;flex:none;transition:background .15s ease,color .15s ease}
 .nav a:hover{background:rgba(14,124,134,.08);color:var(--emerald-deep)}
 .nav a:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
 .btn-login{display:inline-flex;align-items:center;gap:7px;background:var(--indigo);color:#fff!important;border-radius:999px;padding:8px 17px;font-size:.83rem;font-weight:600;white-space:nowrap;transition:background .18s ease}
@@ -155,6 +158,8 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 .prose table{font-variant-numeric:tabular-nums}
 .prose blockquote{margin:24px 0;padding:18px 22px;background:var(--paper);border-left:3px solid var(--gold);border-radius:0 13px 13px 0;font-family:var(--serif);font-size:1.02rem;color:var(--emerald-deep)}
 .prose table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.92rem}
+/* Tabel lebar di HP: scroll di dalam tabel saja, halaman tidak ikut bergeser. */
+@media(max-width:700px){.prose table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .prose th,.prose td{border:1px solid var(--line);padding:9px 12px;text-align:left}
 .prose th{background:rgba(14,124,134,.07);font-weight:600}
 .prose pre{background:var(--emerald-deep);color:#E6F4F5;padding:16px;border-radius:11px;overflow-x:auto;font-size:.84rem;margin:20px 0}
@@ -223,7 +228,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
    bahasa visual yang sama seperti kartu portal (solid + tile ikon), bukan
    kotak dashed yang terbaca sebagai slot kosong. */
 .newscard-more{padding:0;background:var(--paper);justify-content:flex-start;align-items:stretch}
-.newscard-img.more-img{display:grid;place-items:center;width:100%;background:linear-gradient(150deg,rgba(14,124,134,.10),rgba(224,169,59,.08))}
+.newscard-img.more-img{display:grid;place-items:center;width:100%;background:linear-gradient(150deg,rgba(14,124,134,.20),rgba(224,169,59,.18))}
 .newscard-more .tile{width:52px;height:52px;border-radius:12px;background:var(--paper);color:var(--emerald);display:grid;place-items:center;flex:none;box-shadow:0 8px 18px -12px rgba(11,74,80,.45)}
 .newscard-more .tile svg{width:24px;height:24px}
 .newscard-more h3{font-family:var(--serif);font-weight:500;font-size:1.02rem;color:var(--emerald-deep);line-height:1.3}
@@ -237,23 +242,33 @@ footer.site .wrap{position:relative;z-index:2}
 .foot-min{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:20px 0;font-size:.78rem}
 .foot-min a:hover{color:var(--gold-soft)}
 .foot-min .addr{color:rgba(255,255,255,.55)}
-@media(max-width:1220px){
-  .nav a{font-size:.765rem;padding:7px 9px}
-  .nav{margin:0 10px}
-  .brand strong{font-size:.95rem}
-  .brand small{font-size:.62rem}
+@media(max-width:1320px){
+  .nav{gap:2px;margin:0 8px}
+}
+@media(max-width:1120px){
+  .brand small{display:none}
+  .brand strong{font-size:.82rem}
+  .nav a{font-size:.72rem;padding:6px 7px}
 }
 @media(max-width:980px){
   .nav{display:none}
+}
+/* HP: header satu baris rapi — nama pesantren boleh 2 baris, tidak ada geser. */
+@media(max-width:700px){
+  .site .bar{gap:12px;padding:8px 14px;min-height:62px}
+  .brand{gap:9px}
+  .brand strong{font-size:.82rem;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .btn-login{padding:7px 12px;font-size:.76rem;gap:5px;flex:none}
+  .btn-login svg{width:13px;height:13px}
 }
 @media(max-width:560px){
   .hero .wrap{padding-top:50px;padding-bottom:62px}
   .hero .meta{font-size:.66rem;letter-spacing:.12em}
   .pcard{padding:14px 15px;gap:13px}
   .pcard .tile{width:46px;height:46px;border-radius:9px}
-  .brand-logo{width:42px;height:42px;border-radius:11px}
-  .brand-logo img{height:37px}
-  .brand strong{font-size:.94rem}
+  .brand-logo{width:44px;height:44px;border-radius:11px}
+  .brand-logo img{height:38px}
+  .brand strong{font-size:.78rem}
   .brand small{display:none}
   .foot-min{flex-direction:column;align-items:flex-start;gap:8px}
 }
