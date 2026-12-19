@@ -109,6 +109,9 @@ func main() {
 		r.Get("/health", func(w http.ResponseWriter, r *http.Request) {
 			w.Write([]byte("OK"))
 		})
+		// Identitas aplikasi (publik, tanpa auth): nama aplikasi tampil
+		// di halaman login/splash sebelum pengguna masuk.
+		r.Get("/app-info", handlers.GetAppInfo)
 		// Landing CMS - publik (tanpa auth)
 		r.Get("/landing/sections", handlers.APILandingSections)
 		r.Get("/landing/settings", handlers.APILandingSettings)

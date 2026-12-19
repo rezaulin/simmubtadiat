@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Pengaturan Sistem - SIM Mubtadiat</title>
+  <title>Pengaturan Sistem - SMART</title>
 
   <!-- Lucide Icons -->
   <script src="/assets/lucide-1.55.0.min.js"></script>
@@ -15,6 +15,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon-v6.png">
   <script type="module" src="/src/js/csrf.js"></script>
   <script type="module" src="/src/js/xss.js"></script>
+  <script type="module" src="/src/js/app-brand.js"></script>
 
   <script>
     (function() {
@@ -98,8 +99,8 @@
             <img src="/logo-v3.png" alt="Logo Madrasah Hidayatul Mubtadiat" class="w-full h-full object-contain p-0.5">
           </div>
           <div class="leading-tight">
-            <span class="block font-bold text-gray-800 dark:text-white tracking-tight text-base">Mubtadiat</span>
-            <span class="block text-[11px] text-gray-400 dark:text-gray-500 font-medium">Manajemen Sistem</span>
+            <span class="block font-bold text-gray-800 dark:text-white tracking-tight text-base" data-app-name>SMART</span>
+            <span class="block text-[11px] text-gray-400 dark:text-gray-500 font-medium" data-app-sub>Sistem Manajemen Terpadu</span>
           </div>
         </div>
       </div>
@@ -220,6 +221,38 @@
     <!-- MAIN DASHBOARD CONTENT -->
     <div class="px-4 pb-24 md:px-6 grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
       
+      <!-- Identitas Aplikasi -->
+      <div class="glass dark:bg-slate-800/80 rounded-3xl p-4 md:p-6 border border-gray-200 dark:border-slate-700 shadow-sm relative overflow-hidden group col-span-1 md:col-span-2">
+        <div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors"></div>
+        <div class="flex items-center gap-4 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-hero-to flex items-center justify-center text-white shadow-lg shadow-primary/30">
+            <i data-lucide="badge-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-800 dark:text-white">Identitas Aplikasi</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Nama aplikasi yang tampil di judul tab, sidebar, splash, dan manifest. Satu sumber untuk semua halaman.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 relative z-10">
+          <div class="flex flex-col gap-1">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300" for="app-name">Nama Singkat</label>
+            <input type="text" id="app-name" maxlength="40" class="glass-input px-3 py-2 rounded-lg text-sm w-full font-mono font-bold" placeholder="SMART">
+          </div>
+          <div class="flex flex-col gap-1 md:col-span-2">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300" for="app-long-name">Nama Lengkap</label>
+            <input type="text" id="app-long-name" maxlength="80" class="glass-input px-3 py-2 rounded-lg text-sm w-full" placeholder="Sistem Manajemen Terpadu Mubtadiat">
+          </div>
+          <div class="flex flex-col gap-1 md:col-span-2">
+            <label class="text-sm font-semibold text-gray-700 dark:text-gray-300" for="app-sub">Subjudul Sidebar</label>
+            <input type="text" id="app-sub" maxlength="40" class="glass-input px-3 py-2 rounded-lg text-sm w-full" placeholder="Sistem Manajemen Terpadu">
+          </div>
+          <div class="flex items-end md:col-span-1">
+            <button type="button" id="app-info-save" class="px-5 py-2 rounded-xl text-sm font-semibold bg-primary hover:bg-primary-hover text-white shadow-md transition-all w-full">Simpan</button>
+          </div>
+        </div>
+        <p id="app-info-msg" class="text-xs text-gray-500 dark:text-gray-400 mt-3 relative z-10"></p>
+      </div>
+
       <!-- Users Management -->
       <div class="glass dark:bg-slate-800/80 rounded-3xl p-4 md:p-6 border border-gray-200 dark:border-slate-700 shadow-sm relative overflow-hidden group">
         <div class="absolute -right-10 -top-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/20 transition-colors"></div>

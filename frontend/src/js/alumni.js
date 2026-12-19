@@ -1202,7 +1202,7 @@ function formatTgl(val) {
 
 async function buildWorkbook(title, headers, dataRows) {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'SIM Mubtadiat';
+  wb.creator = 'SMART';
   const ws = wb.addWorksheet('Data');
   const colCount = headers.length;
 

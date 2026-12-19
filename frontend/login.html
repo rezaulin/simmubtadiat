@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Login - SIM Mubtadiat</title>
+  <title>Login - SMART</title>
   <link rel="stylesheet" href="./style.css">
   
   <!-- Custom background gradient for login -->
@@ -31,6 +31,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon-v6.png">
   <script type="module" src="/src/js/csrf.js"></script>
   <script type="module" src="/src/js/xss.js"></script>
+  <script type="module" src="/src/js/app-brand.js"></script>
 
   <script>
     (function() {
@@ -102,8 +103,8 @@
   <div style="width:110px;height:110px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;animation:pwaPop .5s cubic-bezier(.34,1.56,.64,1) both;">
     <picture><source srcset="/logo-v3.webp" type="image/webp"><img src="/logo-v3-sm.png" alt="Logo" style="width:100%;height:100%;object-fit:contain;padding:12px;"></picture>
   </div>
-  <div style="margin-top:22px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:22px;letter-spacing:.5px;animation:pwaFade .6s .15s ease both;">Mubtadiat</div>
-  <div style="margin-top:6px;color:rgba(255,255,255,.75);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;animation:pwaFade .6s .25s ease both;">Sistem Informasi Manajemen</div>
+  <div style="margin-top:22px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:22px;letter-spacing:.5px;animation:pwaFade .6s .15s ease both;" data-app-name>SMART</div>
+  <div style="margin-top:6px;color:rgba(255,255,255,.75);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;animation:pwaFade .6s .25s ease both;" data-app-long>Sistem Manajemen Terpadu Mubtadiat</div>
   <div style="position:absolute;bottom:40px;width:34px;height:34px;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:pwaSpin .8s linear infinite;"></div>
 </div>
 <style>
@@ -140,8 +141,8 @@
       <div class="mx-auto mb-4 w-24 h-24 rounded-2xl bg-white shadow-lg ring-1 ring-gray-100 dark:ring-slate-700 flex items-center justify-center overflow-hidden">
         <picture><source srcset="/logo-v3.webp" type="image/webp"><img src="/logo-v3-sm.png" alt="Logo Madrasah Hidayatul Mubtadiat" class="w-full h-full object-contain p-1.5"></picture>
       </div>
-      <h1 class="text-2xl md:text-3xl font-bold mb-2 text-gradient break-words">Mubtadiat Manajemen Sistem</h1>
-      <p class="text-sm text-gray-500 dark:text-gray-400">Sistem Informasi Madrasah Diniyyah</p>
+      <h1 class="text-2xl md:text-3xl font-bold mb-2 text-gradient break-words" data-app-name>SMART</h1>
+      <p class="text-sm text-gray-500 dark:text-gray-400" data-app-long>Sistem Manajemen Terpadu Mubtadiat</p>
     </div>
 
     <form id="login-form" class="flex flex-col gap-5 z-10">

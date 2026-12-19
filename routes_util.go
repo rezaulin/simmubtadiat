@@ -34,6 +34,9 @@ func registerUtilRoutes(r chi.Router) {
 			// Umum Settings (Update)
 			r.Put("/umum", handlers.UpdateSettingsUmum)
 
+			// Identitas Aplikasi (nama tampilan — satu sumber untuk semua halaman)
+			r.Put("/app-info", handlers.UpdateAppInfo)
+
 			// Mudir per tingkatan (tanda tangan raport semester 2)
 			r.Get("/mudir-tingkatan", handlers.GetMudirTingkatan)
 			r.Put("/mudir-tingkatan", handlers.UpdateMudirTingkatan)

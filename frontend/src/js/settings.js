@@ -1239,4 +1239,52 @@ loadMudirTingkatan();
   })();
 })();
 
+
+// Identitas aplikasi (nama tampilan) — satu sumber GET /api/app-info
+(function initAppInfo() {
+  const inpName = document.getElementById('app-name');
+  const inpLong = document.getElementById('app-long-name');
+  const inpSub = document.getElementById('app-sub');
+  const btn = document.getElementById('app-info-save');
+  const msg = document.getElementById('app-info-msg');
+  if (!inpName || !btn) return;
+
+  async function load() {
+    try {
+      const res = await fetch('/api/app-info');
+      if (!res.ok) return;
+      const d = await res.json();
+      inpName.value = d.app_name || '';
+      inpLong.value = d.app_long_name || '';
+      inpSub.value = d.app_sub || '';
+    } catch (e) {}
+  }
+
+  btn.addEventListener('click', async () => {
+    msg.textContent = 'Menyimpan...';
+    try {
+      const res = await fetch('/api/settings/app-info', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          app_name: inpName.value.trim(),
+          app_long_name: inpLong.value.trim(),
+          app_sub: inpSub.value.trim(),
+        }),
+      });
+      if (!res.ok) {
+        const t = await res.text();
+        throw new Error(t || 'Gagal menyimpan identitas aplikasi');
+      }
+      const d = await res.json();
+      msg.textContent = 'Identitas aplikasi tersimpan. Muat ulang halaman untuk melihat perubahan.';
+      if (window.__applyAppBrand) window.__applyAppBrand(d);
+    } catch (err) {
+      msg.textContent = err.message || 'Gagal menyimpan identitas aplikasi';
+    }
+  });
+
+  load();
+})();
+
 console.log('Cache bust 3');

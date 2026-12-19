@@ -1,7 +1,7 @@
 {
-  "name": "SIM Mubtadiat - Sistem Informasi Manajemen",
-  "short_name": "SIM Mubtadiat",
-  "description": "Sistem Informasi Manajemen Madrasah Hidayatul Mubtadiat",
+  "name": "SMART - Sistem Manajemen Terpadu Mubtadiat",
+  "short_name": "SMART",
+  "description": "Sistem Manajemen Terpadu Mubtadiat — SIM Madrasah Hidayatul Mubtadiat Lirboyo",
   "start_url": "/index.html",
   "scope": "/",
   "id": "/index.html",

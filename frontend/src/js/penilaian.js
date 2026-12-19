@@ -1196,7 +1196,7 @@ function dh(v) {
 // Build styled workbook from title, headers, rows
 async function buildWorkbook(title, headers, dataRows, opts = {}) {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'SIM Mubtadiat';
+  wb.creator = 'SMART';
   const ws = wb.addWorksheet('Data');
 
   const colCount = headers.length;

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mubtadiaat-cache-v92';
+const CACHE_NAME = 'mubtadiaat-cache-v93';
 const urlsToCache = [
   '/',
   '/index.html',
